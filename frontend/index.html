@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Signal Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-traffic-light"></i> Traffic Signal Manager</h1>
+            <div class="controls">
+                <button id="addIntersection" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add Intersection
+                </button>
+                <button id="pauseSystem" class="btn btn-warning">
+                    <i class="fas fa-pause"></i> Pause System
+                </button>
+                <button id="resetAll" class="btn btn-danger">
+                    <i class="fas fa-redo"></i> Reset All
+                </button>
+            </div>
+        </header>
+
+        <div id="intersectionsList" class="intersections-container">
+            <!-- Intersections will be dynamically added here -->
+        </div>
+
+        <!-- Add Intersection Modal -->
+        <div id="addModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Add New Intersection</h2>
+                <form id="intersectionForm">
+                    <div class="form-group">
+                        <label for="intersectionName">Intersection Name:</label>
+                        <input type="text" id="intersectionName" required 
+                               placeholder="e.g., ELM ST & Broadway">
+                    </div>
+                    <div class="form-group">
+                        <label for="redDuration">Red Duration (seconds):</label>
+                        <input type="number" id="redDuration" value="10" min="5" max="30" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="yellowDuration">Yellow Duration (seconds):</label>
+                        <input type="number" id="yellowDuration" value="3" min="2" max="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="greenDuration">Green Duration (seconds):</label>
+                        <input type="number" id="greenDuration" value="7" min="5" max="30" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Intersection</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
